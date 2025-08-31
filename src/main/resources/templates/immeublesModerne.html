@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Liste des immeubles</title>
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+  <style>
+    .fixed-img {
+      height: 250px;        /* même hauteur pour toutes */
+      object-fit: cover;    /* recadrage propre */
+      border-top-left-radius: 0.5rem;
+      border-top-right-radius: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand fw-bold" th:href="@{/}">Gestion Immeubles</a>
+    <div class="d-flex">
+      <a th:href="@{/login}" class="btn btn-outline-light me-2">
+        <i class="bi bi-person"></i> Connexion
+      </a>
+      <a th:href="@{/admin/dashboard}" class="btn btn-warning">
+        <i class="bi bi-speedometer2"></i> Admin
+      </a>
+    </div>
+  </div>
+</nav>
+
+<div class="container mt-5">
+
+  <!-- Titre et bouton ajouter -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="fw-bold">Liste des immeubles</h1>
+  </div>
+
+  <!-- Tableau -->
+  <div class="table-responsive shadow-sm">
+    <table class="table table-striped table-hover align-middle">
+      <thead class="table-dark">
+      <tr>
+        <th>Nom</th>
+        <th>Adresse</th>
+        <th>Description</th>
+        <th>Nombre d’unités</th>
+        <th>Équipements</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr th:each="immeuble : ${immeubles}">
+        <td th:text="${immeuble.nom}">Nom</td>
+        <td th:text="${immeuble.adresse}">Adresse</td>
+        <td th:text="${immeuble.description}">Description</td>
+        <td th:text="${immeuble.nombreUnites}">0</td>
+        <td th:text="${immeuble.equipements}">Équipements</td>
+
+      </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Pagination -->
+  <nav th:if="${totalPages > 1}" class="mt-4">
+    <ul class="pagination justify-content-center">
+      <li class="page-item" th:if="${currentPage > 0}">
+        <a class="page-link" th:href="@{/immeubles/modernes(page=${currentPage - 1}, size=2)}">Précédent</a>
+      </li>
+
+      <li th:each="i : ${#numbers.sequence(0, totalPages - 1)}"
+          class="page-item" th:classappend="${i == currentPage} ? 'active'">
+        <a class="page-link" th:href="@{/immeubles/modernes(page=${i}, size=2)}"
+           th:text="${i + 1}"></a>
+      </li>
+
+      <li class="page-item" th:if="${currentPage < totalPages - 1}">
+        <a class="page-link" th:href="@{/immeubles/modernes(page=${currentPage + 1}, size=2)}">Suivant</a>
+      </li>
+    </ul>
+  </nav>
+
+  <div class="row mt-5">
+    <div class="col-md-4">
+      <div class="card shadow-sm">
+        <img src="https://i.pinimg.com/736x/23/a5/1e/23a51ec6e5297e03da048533276b3cfa.jpg"
+             class="card-img-top fixed-img" alt="Immeuble moderne">
+        <div class="card-body text-center">
+          <h5 class="card-title">Immeuble Awa</h5>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card shadow-sm">
+        <img src="https://i.pinimg.com/1200x/fc/cd/c0/fccdc0cff878fe23c6459630194a4bff.jpg"
+             class="card-img-top fixed-img" alt="Résidence urbaine">
+        <div class="card-body text-center">
+          <h5 class="card-title">Immeuble Redwan</h5>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card shadow-sm">
+        <img src="https://i.pinimg.com/1200x/6e/69/a0/6e69a0825475a0a970838bcf5d994a53.jpg"
+             class="card-img-top fixed-img" alt="Immeuble classique">
+        <div class="card-body text-center">
+          <h5 class="card-title">Immeuble Diwane</h5>
+        </div>
+      </div>
+    </div>
+    <div>
+
+    </div>
+
+    <div class="col-md-4">
+      <div class="card shadow-sm">
+        <img src="https://i.pinimg.com/1200x/94/3a/7e/943a7ef02f8f1b8847cc589ff68f08ea.jpg"
+             class="card-img-top fixed-img" alt="Immeuble classique">
+        <div class="card-body text-center">
+          <h5 class="card-title">Immeuble Adja</h5>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card shadow-sm">
+        <img src="https://i.pinimg.com/1200x/de/e7/f8/dee7f894565f90afc8c4d675b3a2853d.jpg"
+             class="card-img-top fixed-img" alt="Immeuble classique">
+        <div class="card-body text-center">
+          <h5 class="card-title">Immeuble Mané</h5>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card shadow-sm">
+        <img src="https://i.pinimg.com/736x/54/1d/ce/541dce499c2cbb23d0045dd983fa3bb3.jpg"
+             class="card-img-top fixed-img" alt="Immeuble classique">
+        <div class="card-body text-center">
+          <h5 class="card-title">Immeuble Sow et Freres</h5>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+  <div class="mt-3">
+    <a th:href="@{/}" class="btn btn-secondary">
+      <i class="bi bi-arrow-left"></i> Retour à l'accueil
+    </a>
+  </div>
+
+</div>
+
+</body>
+</html>

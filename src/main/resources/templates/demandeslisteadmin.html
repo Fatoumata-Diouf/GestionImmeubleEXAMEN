@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Liste des demandes - Admin</title>
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"/>
+  <style>
+    body {
+      background-color: #f8f9fa;
+    }
+    h2 {
+      font-weight: bold;
+      color: #343a40;
+    }
+    .table thead th {
+      text-align: center;
+    }
+    .table td, .table th {
+      vertical-align: middle;
+    }
+    .btn-action {
+      min-width: 160px;
+    }
+    .logout {
+      margin-top: 20px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body class="container py-5">
+
+<!-- Titre -->
+<div class="text-center mb-4">
+  <h2>📋 Gestion des demandes de location</h2>
+  <p class="text-muted">Tableau de suivi des demandes en attente et traitées</p>
+</div>
+
+<!-- Bouton Gestion-Admin placé au-dessus -->
+<div class="mb-3 text-start">
+  <a th:href="@{/admin/actions}" class="btn btn-secondary">
+    <i class="bi bi-arrow-left"></i> Gestion-Admin
+  </a>
+
+  <a th:href="@{/admin/statistiques}" class="btn btn-secondary">
+    <i class="bi bi-arrow-left"></i> Statistiques
+  </a>
+</div>
+
+<!-- Tableau -->
+<div class="card shadow-sm">
+  <div class="card-body">
+    <table class="table table-hover align-middle">
+      <thead class="table-dark">
+      <tr>
+        <th>#</th>
+        <th>Locataire</th>
+        <th>Email</th>
+        <th>Téléphone</th>
+        <th>Unité</th>
+        <th>Message</th>
+        <th>Date</th>
+        <th>Action</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr th:each="demande, iter : ${demandes}">
+        <td th:text="${iter.count}" class="text-center"></td>
+        <td th:text="${demande.locataire.nom}"></td>
+        <td th:text="${demande.locataire.email}"></td>
+        <td th:text="${demande.locataire.telephone}"></td>
+        <td th:text="${demande.uniteLocation.numero}"></td>
+        <td th:text="${demande.message}"></td>
+        <td th:text="${#temporals.format(demande.dateDemande, 'dd/MM/yyyy HH:mm')}"></td>
+        <td class="text-center">
+          <form th:action="@{/demandes/admin/{id}/toggle(id=${demande.id})}" method="post" style="display:inline">
+            <button type="submit"
+                    th:classappend="${demande.traite} ? 'btn btn-sm btn-success btn-action' : 'btn btn-sm btn-warning btn-action'">
+              <span th:text="${demande.traite} ? 'Marquer en attente' : 'Marquer comme traité'"></span>
+            </button>
+          </form>
+
+          <a th:if="${demande.traite}"
+             th:href="@{/contrats/nouveau/{demandeId}(demandeId=${demande.id})}"
+             class="btn btn-sm btn-primary ms-2 btn-action">
+            Créer contrat
+          </a>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+<div class="logout">
+  <a th:href="@{/logout}" class="btn btn-link text-danger fw-bold">🚪 Se déconnecter</a>
+</div>
+
+</body>
+</html>

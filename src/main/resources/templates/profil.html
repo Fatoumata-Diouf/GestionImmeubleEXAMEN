@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Mon Profil</title>
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .card {
+            border-radius: 12px;
+        }
+        h2 {
+            font-weight: bold;
+            color: #343a40;
+        }
+        .list-group-item {
+            font-size: 1.1rem;
+            padding: 15px;
+        }
+        .logout-link {
+            color: #dc3545;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="container py-5">
+
+<!-- Titre -->
+<div class="text-center mb-5">
+    <h2>👤 Mon Espace Personnel</h2>
+    <p class="text-muted">Gérez vos contrats, demandes et informations en toute simplicité</p>
+</div>
+
+<!-- Contenu principal -->
+<div class="card shadow-sm">
+    <div class="card-body">
+        <p class="mb-4">Bienvenue dans votre espace personnel ! Sélectionnez une action :</p>
+        <ul class="list-group">
+            <li class="list-group-item">
+                <a th:href="@{/contrats}" class="text-decoration-none">📄 Mes contrats</a>
+            </li>
+            <li class="list-group-item">
+                <a th:href="@{/demandes/nouvelle}" class="text-decoration-none">📝 Faire une demande de location</a>
+            </li>
+            <li class="list-group-item">
+                <a th:href="@{/demandes/mes}" class="text-decoration-none">📋 Mes demandes</a>
+            </li>
+            <li class="list-group-item">
+                <a th:href="@{/logout}" class="text-decoration-none logout-link">🚪 Se déconnecter</a>
+            </li>
+        </ul>
+    </div>
+</div>
+
+</body>
+</html>
